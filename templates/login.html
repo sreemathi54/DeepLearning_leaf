@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Corn Leaf Disease Detection</title>
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/login.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">
+            <i class='bx bxs-leaf'></i>
+            <span>Corn Leaf Disease Detection</span>
+        </a>
+        <nav class="navbar">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Same pattern: left content (login info + form), right corn leaf image -->
+    <div class="split-page">
+        <div class="split-left">
+            <h1>Login to Your Account</h1>
+            <p class="page-desc">Use your registered email and password to sign in. After login you will be taken to the <strong>Prediction</strong> page where you can upload a corn leaf image and get instant disease detection.</p>
+            <form class="login-form" action="/predict" method="get">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+        </div>
+        <div class="split-right">
+            <div class="split-image corn-leaf-login" aria-label="Corn leaf"></div>
+        </div>
+    </div>
+</body>
+</html>

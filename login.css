@@ -1,0 +1,86 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    background-image: url('/static/c9.jpg');
+    
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+}
+
+.head {
+    border:  2px solid green;
+    border-radius: 10px;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+    width: 350px;
+    margin-left: 550px;
+    margin-top: 150px;
+    backdrop-filter: blur(15px);
+}
+.head .login h1{
+    color: black;
+    font-weight: 400;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-left: 120px;
+}
+
+.head .login h3{
+    color:rgb(243, 168, 6);;
+    size: 20px;
+    margin: 20px;
+    
+}
+.head .login h3 i{
+    font-size: 25px;
+    margin: 10px;
+}
+
+.head .login input{
+    font-size: 20px;
+    width:80%;
+    letter-spacing: 1px;
+}
+.head .login input,button{
+    border:none;
+    border-radius: 6px;
+    transition: .5s;
+    background-color: rgb(243, 168, 6);
+
+}
+.head .login input,button:hover{
+    color: rgb(16, 5, 7);
+    background: transparent;
+}
+
+
+.head .login .btn{
+    padding-left: 130px;
+}
+
+.head .login input{
+    letter-spacing: 1px;
+    background-color: rgb(234, 206, 206);
+    color: white;
+}
+
+.head .btn1{
+    padding-top: 20px;
+    padding-right: 90px;
+}
+
+.head .btn2{
+    padding-top: 20px;
+    padding-right: 20px;
+
+}
+.head .btn2 .link{
+    color: darkorange;
+    text-decoration: none;
+    padding-left: 10px;
+}

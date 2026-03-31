@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Corn Leaf Disease Prediction</title>
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/pred.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="predict-body">
+    <header class="header">
+        <a href="/" class="logo">
+            <i class='bx bxs-leaf'></i>
+            <span>Corn Leaf Disease Detection</span>
+        </a>
+        <nav class="navbar">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a>
+        </nav>
+    </header>
+
+    <main class="predict-main">
+        <div class="predict-intro">
+            <h1>Corn Leaf Disease Prediction</h1>
+            <p>Upload an image of a corn leaf to detect whether it is healthy or affected by a disease. The system uses an AI model to analyze the leaf and provide the prediction result instantly.</p>
+        </div>
+
+        <div class="container">
+            <div class="upload-container">
+                <h2>Upload Leaf Image</h2>
+                <input type="file" class="upload-box" id="file" accept="image/*" hidden>
+                <label for="file">
+                    <i class='bx bx-cloud-upload'></i><br><br>
+                    Upload Image
+                </label>
+                <p id="file-name">No file chosen</p>
+                <button class="btn btn-predict" id="btn">Predict</button>
+                <sub class="typescript">PNG, JPG or JPEG (MAX 5MB)</sub>
+            </div>
+
+            <div class="upload-container1">
+                <h2>Prediction Results</h2>
+                <div id="results" style="display: none;">
+                    <div id="prediction-result"></div>
+                    <div class="voice-section">
+                        <h3>Voice Output</h3>
+                        <p class="voice-desc">After prediction, play the result in English or Tamil.</p>
+                        <div class="voice-buttons">
+                            <button type="button" class="btn-voice" id="playEnglish" disabled>
+                                <i class='bx bx-volume-full'></i> Play Result in English
+                            </button>
+                            <button type="button" class="btn-voice" id="playTamil" disabled>
+                                <i class='bx bx-volume-full'></i> Play Result in Tamil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="loading" style="display: none;">
+                    <p><i class='bx bx-loader-alt bx-spin'></i> Analyzing image...</p>
+                </div>
+                <div id="no-results">
+                    <p>Upload an image and click Predict to get disease prediction results.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const input = document.getElementById("file");
+        const fileName = document.getElementById("file-name");
+        const uploadBtn = document.getElementById("btn");
+        const playEnglishBtn = document.getElementById("playEnglish");
+        const playTamilBtn = document.getElementById("playTamil");
+
+        let lastPredictionResult = null;
+
+        // Tamil text for common results (for voice)
+        const tamilMap = {
+            "Healthy": "ஆரோக்கியம். நோய் இல்லை.",
+            "Blight": "ப்ளைட் நோய்",
+            "Rust": "துரு நோய்",
+            "Spot": "புள்ளி நோய்"
+        };
+
+        function getTamilText(diseaseName, confidence, severity) {
+            var tamilDisease = tamilMap[diseaseName] || "இலை நோய் கண்டறியப்பட்டது. " + diseaseName;
+            var confPct = Math.round(confidence * 100);
+            return "முடிவு: " + tamilDisease + ". நம்பகம் " + confPct + " சதவீதம். தீவிரம் " + severity + ".";
+        }
+
+        function getEnglishText(diseaseName, confidence, severity) {
+            var confPct = Math.round(confidence * 100);
+            return "Prediction result: " + diseaseName + ". Confidence " + confPct + " percent. Severity " + severity + ".";
+        }
+
+        function speak(text, lang) {
+            if (!window.speechSynthesis) {
+                alert("Voice is not supported in this browser.");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = lang;
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+        }
+
+        playEnglishBtn.addEventListener("click", function () {
+            if (!lastPredictionResult) return;
+            var p = lastPredictionResult.prediction;
+            var text = getEnglishText(p.disease_name, p.confidence, p.severity);
+            speak(text, "en-IN");
+        });
+
+        playTamilBtn.addEventListener("click", function () {
+            if (!lastPredictionResult) return;
+            var p = lastPredictionResult.prediction;
+            var text = getTamilText(p.disease_name, p.confidence, p.severity);
+            speak(text, "ta-IN");
+        });
+
+        input.addEventListener("change", function () {
+            var file = this.files[0];
+            fileName.textContent = file ? file.name : "No file chosen";
+        });
+
+        uploadBtn.addEventListener("click", async function () {
+            var file = input.files[0];
+            if (!file) {
+                alert("Please choose an image first.");
+                return;
+            }
+
+            document.getElementById("loading").style.display = "block";
+            document.getElementById("results").style.display = "none";
+            document.getElementById("no-results").style.display = "none";
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = "Analyzing...";
+
+            try {
+                var formData = new FormData();
+                formData.append("file", file);
+                var response = await fetch("/predict/", { method: "POST", body: formData });
+                var result = await response.json();
+
+                document.getElementById("loading").style.display = "none";
+
+                if (response.ok && result.status === "success") {
+                    lastPredictionResult = result;
+                    displayPredictionResults(result);
+                    playEnglishBtn.disabled = false;
+                    playTamilBtn.disabled = false;
+                } else {
+                    alert("Error: " + (result.error || "Prediction failed"));
+                    document.getElementById("no-results").style.display = "block";
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById("loading").style.display = "none";
+                alert("Network error. Please try again.");
+                document.getElementById("no-results").style.display = "block";
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = "Predict";
+            }
+        });
+
+        function displayPredictionResults(result) {
+            var resultsDiv = document.getElementById("results");
+            var predictionDiv = document.getElementById("prediction-result");
+            var p = result.prediction;
+
+            var severityColor = "#4CAF50";
+            if (p.severity === "High") severityColor = "#f44336";
+            else if (p.severity === "Moderate") severityColor = "#ff9800";
+            else if (p.severity === "Low") severityColor = "#ffc107";
+
+            predictionDiv.innerHTML = `
+                <div class="result-card">
+                    <h3 style="color: #2e7d32;"><i class='bx bx-leaf'></i> ${p.disease_name}</h3>
+                    <p><strong>Confidence:</strong> <span style="color: ${severityColor}; font-weight: bold;">${Math.round(p.confidence * 100)}%</span></p>
+                    <p><strong>Severity:</strong> <span style="color: ${severityColor}; font-weight: bold;">${p.severity}</span></p>
+                    <p><strong>Description:</strong><br><span class="desc-text">${p.description}</span></p>
+                    <p><strong>Image:</strong> <small>${result.image_info.width} × ${result.image_info.height} (${result.image_info.size_kb} KB)</small></p>
+                    <div><strong>Recommendations:</strong>
+                        <ul>${result.recommendations.map(function (rec) { return "<li>" + rec + "</li>"; }).join("")}</ul>
+                    </div>
+                </div>
+            `;
+
+            resultsDiv.style.display = "block";
+            document.getElementById("no-results").style.display = "none";
+        }
+    </script>
+</body>
+</html>

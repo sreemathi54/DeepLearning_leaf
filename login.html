@@ -1,0 +1,27 @@
+<html>
+    <head><title>login page</title>
+        <link rel="stylesheet" href="{{ url_for('static', path='login.css') }}">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    </head>
+    <body>
+        <div class="head">
+            <div class="login">
+                <h1>LOG IN</h1>
+                <h3><i class='bx bx-user'></i><input type="text" placeholder="username"></h3>
+                <h3><i class='bx bx-lock-alt'></i><input type="password" placeholder="password"></h3>
+                <div class="btn">
+                    <button onclick="location.href='/templates/pred.html'">SIGN IN</button>
+                </div>
+            </div>
+
+            <div class="btn1">
+                <input type="checkbox">
+                <span>Remember me</span>
+            </div>
+            <div class="btn2">
+                <span>Forgot Password?<a href="" class="link">click here</a></span>
+            </div>
+        </div>
+
+    </body>
+</html>

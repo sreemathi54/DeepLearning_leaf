@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Corn Leaf Disease Detection</title>
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/signup.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">
+            <i class='bx bxs-leaf'></i>
+            <span>Corn Leaf Disease Detection</span>
+        </a>
+        <nav class="navbar">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Same pattern: left content (signup info + form), right corn leaf image -->
+    <div class="split-page">
+        <div class="split-left">
+            <h1>Create a New Account</h1>
+            <p class="page-desc">Sign up to use the corn leaf disease prediction system. After creating your account you can go to the <strong>Prediction</strong> page to upload leaf images and get instant AI-based disease detection.</p>
+            <form class="signup-form" action="/predict" method="get">
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Your name" required>
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Your email" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create a password" required>
+                <label>Confirm Password</label>
+                <input type="password" name="confirm" placeholder="Confirm password" required>
+                <button type="submit" class="btn-signup">Sign Up</button>
+            </form>
+        </div>
+        <div class="split-right">
+            <div class="split-image corn-leaf-signup" aria-label="Corn leaf"></div>
+        </div>
+    </div>
+</body>
+</html>

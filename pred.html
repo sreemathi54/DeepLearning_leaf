@@ -1,0 +1,60 @@
+<html>
+    <head><title>Disease Prediction</title>
+        <link rel="stylesheet" href="{{ url_for('static', path='pred.css') }}">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+       
+    </head>
+    <body>
+        <div class="container">
+            <div class="upload-container">
+                <h2> Upload Leaf Image</h2>
+                <input type="file" class="upload-box" id="file" accept="image/*" hidden>
+                <label for="file">
+                    <i class='bx bx-cloud-upload' ></i><br><br>
+                    Upload Image
+                </label>
+                <p id="file-name">No files chosen</p>
+                <button class="btn" id="btn">Upload</button><br>
+                <sub class="typescript">PNG, JPG or JPEG (MAX 5MB)</sub>
+
+            </div>
+
+            <div class="upload-container1">
+                <h2>Prediction Results</h2>
+            </div>
+        </div>
+        <script>
+            const input = document.getElementById("file");
+            const fileName = document.getElementById("file-name");
+            const uploadBtn = document.getElementById("btn"); // <-- get the upload button
+        
+            input.addEventListener("change", function () {
+                const file = this.files[0];
+                fileName.textContent = file ? file.name : "No file chosen";
+            });
+        
+            uploadBtn.addEventListener("click", async function () {
+                const file = input.files[0];
+
+                if (!file) {
+                    alert("Please choose a file first.");
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append("file", file);
+
+                const response = await fetch("/upload/", {
+                    method: "POST",
+                    body: formData,
+                });
+
+                const result = await response.json();
+                alert(result.message); // matches FastAPI's return
+            });
+
+        </script>
+        
+            
+    </body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Corn Leaf Disease Detection</title>
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/about.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">
+            <i class='bx bxs-leaf'></i>
+            <span>Corn Leaf Disease Detection</span>
+        </a>
+        <nav class="navbar">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Same pattern: left content, right corn leaf image -->
+    <section class="split-page">
+        <div class="split-left">
+            <h1>About the System</h1>
+            <p class="about-intro">This web application identifies diseases in corn leaves using deep learning. The system analyzes images of corn leaves and predicts whether the leaf is <strong>healthy</strong> or affected by a <strong>disease</strong>.</p>
+            <p class="about-pred">Prediction is done by an AI model that runs on your device (edge computing). You get instant results: disease name, confidence level, severity, and recommendations. No need to send images to the cloud—everything stays private and works offline.</p>
+            <p class="about-benefit">Early detection helps farmers and researchers take action in time and improve crop productivity.</p>
+        </div>
+        <div class="split-right">
+            <div class="split-image corn-leaf-about" aria-label="Corn leaf"></div>
+        </div>
+    </section>
+</body>
+</html>

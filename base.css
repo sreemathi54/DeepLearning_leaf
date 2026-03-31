@@ -1,0 +1,99 @@
+*{
+    
+    box-sizing: border-box;
+}
+
+body {
+    backdrop-filter: blur(17px);
+    background-image: url('c1.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 8%;
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: transparent;
+
+}
+
+
+ 
+
+h1{
+    padding-top: 20%;
+    padding-left: 120px;
+}
+
+.sec p{
+    color: black;
+    padding-left: 120px;
+    font-size: 20px;
+}
+
+.sec .input .btn {
+    padding: 15px 28px;
+    transition: .5s;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    border: 2px solid darkmagenta;
+    box-shadow: 0 0 10px rgb(0,0,0,.1);
+    text-decoration: none;
+    font-size: 20px;
+    background: darkmagenta;
+    left: 30%;
+    color: aliceblue;
+    display: inline-block;
+     
+}
+
+.sec .input .btn:hover{
+    color:burlywood;
+    background: transparent;
+    border: none;
+}
+
+.social a{
+    font-size: 27px;
+    justify-content: space-between;
+    margin: 0 10px;
+    color: antiquewhite;
+}
+
+.social a:hover{
+    color: rgb(142, 34, 181);
+}
+
+.navbar a {
+    font-size: 18px;
+    text-decoration: none;
+    font-weight:normal;
+    margin: 0 20px;
+    word-spacing: 25px;
+    color: antiquewhite;
+
+}
+
+.navbar a:hover{
+    color: rgb(135, 39, 141);
+}
+
+.logo{
+    text-decoration: none;
+    font-size: 50px;
+    color: antiquewhite;
+
+}
+.logo:hover{
+    color: chartreuse;
+}
