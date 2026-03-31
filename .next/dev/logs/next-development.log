@@ -1,0 +1,10 @@
+[00:00:01.807] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:02.081] Server  LOG      ✓ Ready in 1600ms
+[00:00:08.751] Server  LOG      ○ Compiling / ...
+[00:00:12.118] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:13.869] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:13.870] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:13.870] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1773382862816} /_vercel/insights/view
+[00:00:17.058] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1773382866628} /_vercel/insights/view
+[00:00:57.711] Server  LOG      ○ Compiling /predict ...
+[00:01:00.317] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/predict color: rgb(120, 120, 120) color: inherit {"dp":"/predict","o":"http://localhost:3000/predict","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1773382909889} /_vercel/insights/view
